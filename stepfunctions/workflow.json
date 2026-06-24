@@ -1,0 +1,31 @@
+{
+  "Comment": "Serverless Image Processing Workflow",
+  "StartAt": "ValidateImage",
+  "States": {
+    "ValidateImage": {
+      "Type": "Task",
+      "Comment": "Validate uploaded image",
+      "Next": "ResizeImage"
+    },
+    "ResizeImage": {
+      "Type": "Task",
+      "Comment": "Generate multiple image sizes",
+      "Next": "AddWatermark"
+    },
+    "AddWatermark": {
+      "Type": "Task",
+      "Comment": "Add company watermark",
+      "Next": "ExtractMetadata"
+    },
+    "ExtractMetadata": {
+      "Type": "Task",
+      "Comment": "Extract image metadata",
+      "Next": "SaveMetadata"
+    },
+    "SaveMetadata": {
+      "Type": "Task",
+      "Comment": "Store metadata in DynamoDB",
+      "End": true
+    }
+  }
+}
